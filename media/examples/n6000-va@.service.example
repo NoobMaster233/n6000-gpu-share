@@ -1,0 +1,31 @@
+[Unit]
+Description=Per-application iHD worker for fnOS
+[Service]
+Type=exec
+ExecStart=/opt/n6000-share/bin/worker
+Environment=LIBVA_DRIVER_NAME=iHD
+Environment=LIBVA_MESSAGING_LEVEL=1
+LoadCredential=session:/etc/n6000-share/session
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+DynamicUser=yes
+SupplementaryGroups=render
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+DevicePolicy=closed
+DeviceAllow=/dev/dri/renderD128 rw
+MemoryMax=800M
+LimitCORE=0
+TasksMax=48
+RuntimeMaxSec=1d
+TimeoutStopSec=5s

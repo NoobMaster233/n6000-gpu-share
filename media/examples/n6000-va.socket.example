@@ -1,0 +1,13 @@
+[Unit]
+Description=Private VA-API socket for a single trusted lab VM
+After=systemd-modules-load.service
+
+[Socket]
+ListenStream=vsock:2:47001
+Accept=yes
+MaxConnections=8
+MaxConnectionsPerSource=8
+TriggerLimitIntervalSec=5s
+TriggerLimitBurst=96
+[Install]
+WantedBy=sockets.target
